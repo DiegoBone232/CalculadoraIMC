@@ -110,6 +110,13 @@ fun PantallaIngreso(navController: NavController? = null) {
 
 @Composable
 fun PantallaResultado(navController: NavController, nombre: String, imc: Float) {
+    val (categoria, color) = when {
+        imc < 18.5f -> "Bajo peso" to Color.Red
+        imc < 25.0f -> "Peso normal" to Color.Green
+        imc < 30.0f -> "Sobrepeso" to Color(0xFFFFA500)
+        else -> "Obesidad" to Color.Red
+    }
+
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -123,6 +130,12 @@ fun PantallaResultado(navController: NavController, nombre: String, imc: Float) 
         Text(
             text = "%.1f".format(imc),
             style = MaterialTheme.typography.displayMedium
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = categoria,
+            color = color,
+            style = MaterialTheme.typography.headlineMedium
         )
         Spacer(modifier = Modifier.height(24.dp))
         Button(onClick = { navController.popBackStack() }) {
