@@ -13,10 +13,44 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.calculadoraimc.ui.theme.CalculadoraIMCTheme
 
 
 class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            CalculadoraIMCTheme {
+                AppNavigation()
+            }
+        }
+    }
+}
+
+@Composable
+fun AppNavigation() {
+    val navController = rememberNavController()
+    NavHost(navController = navController, startDestination = "ingreso") {
+        composable("ingreso") {
+            PantallaIngreso(navController)
+        }
+        composable(
+            route = "resultado/{nombre}/{imc}",
+            arguments = listOf(
+                navArgument("nombre") { type = NavType.StringType },
+                navArgument("imc") { type = NavType.FloatType }
+            )
+        ) { backStackEntry ->
+            val nombre = backStackEntry.arguments?.getString("nombre") ?: ""
+            val imc = backStackEntry.arguments?.getFloat("imc") ?: 0f
+            Text(text = "Resultado para $nombre: $imc")
+        }
+    }
 }
 
 
@@ -64,8 +98,8 @@ fun PantallaIngreso(navController: NavController? = null) {
 
             if (nombre.isNotBlank() && p != null && p > 0 && a != null && a > 0) {
                 val imc = p / (a * a)
-                Log.d("CalculadoraIMC", "Nombre: $nombre, IMC: $imc")
                 mostrarError = false
+                navController?.navigate("resultado/$nombre/$imc")
             } else {
                 mostrarError = true
             }
