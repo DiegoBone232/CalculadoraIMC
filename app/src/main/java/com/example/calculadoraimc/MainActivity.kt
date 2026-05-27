@@ -1,7 +1,6 @@
 package com.example.calculadoraimc
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
@@ -48,7 +47,7 @@ fun AppNavigation() {
         ) { backStackEntry ->
             val nombre = backStackEntry.arguments?.getString("nombre") ?: ""
             val imc = backStackEntry.arguments?.getFloat("imc") ?: 0f
-            Text(text = "Resultado para $nombre: $imc")
+            PantallaResultado(navController, nombre, imc)
         }
     }
 }
@@ -105,6 +104,29 @@ fun PantallaIngreso(navController: NavController? = null) {
             }
         }) {
             Text("Calcular")
+        }
+    }
+}
+
+@Composable
+fun PantallaResultado(navController: NavController, nombre: String, imc: Float) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "Hola $nombre, tu resultado es:",
+            style = MaterialTheme.typography.headlineSmall
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "%.1f".format(imc),
+            style = MaterialTheme.typography.displayMedium
+        )
+        Spacer(modifier = Modifier.height(24.dp))
+        Button(onClick = { navController.popBackStack() }) {
+            Text("Volver")
         }
     }
 }
